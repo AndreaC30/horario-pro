@@ -60,7 +60,7 @@ export function ConfirmModal({
         <div id="confirm-modal-desc" className="mt-2 text-sm text-text-secondary">
           {children}
         </div>
-        {error ? <p className="mt-2 text-sm text-danger">{error}</p> : null}
+        {error ? <p className="mt-2 text-sm text-danger" role="alert">{error}</p> : null}
         <div className="mt-4 flex gap-2">
           <Button
             variant="secondary"

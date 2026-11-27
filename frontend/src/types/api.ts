@@ -3,6 +3,7 @@ export type Client = {
   name: string;
   color: string;
   hourly_rate: string | null;
+  archived_at?: string | null;
   created_at: string;
 };
 

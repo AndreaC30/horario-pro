@@ -62,7 +62,11 @@ export function ClientForm({ initial, onSubmit, onCancel }: ClientFormProps) {
         />
       </div>
       {!online ? <p className="text-sm text-warning">{OFFLINE_MESSAGE}</p> : null}
-      {error ? <p className="text-sm text-danger">{error}</p> : null}
+      {error ? (
+        <p className="text-sm text-danger" role="alert">
+          {error}
+        </p>
+      ) : null}
       <div className="flex gap-2">
         <Button type="button" variant="secondary" className="flex-1" onClick={onCancel}>
           Cancelar

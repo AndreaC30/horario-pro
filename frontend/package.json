@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "icons": "node scripts/generate-pwa-icons.mjs",
     "lint": "eslint .",
+    "check:css": "node scripts/check-opacity-classes.mjs",
     "preview": "vite preview",
     "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
     "test:e2e:ui": "playwright test --ui"

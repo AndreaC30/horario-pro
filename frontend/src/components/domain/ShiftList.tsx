@@ -1,9 +1,8 @@
 import { motion } from "motion/react";
-import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 
 import type { Shift } from "../../types/api";
-import { Button } from "../ui/Button";
+import { ButtonLink } from "../ui/ButtonLink";
 import { EmptyState } from "../ui/EmptyState";
 import { ShiftListItem } from "./ShiftListItem";
 
@@ -13,6 +12,7 @@ type ShiftListProps = {
   emptyDescription?: string;
   emptyAction?: ReactNode;
   showDelete?: boolean;
+  showDuplicate?: boolean;
   onDelete?: (shift: Shift) => void;
   /** Use separators instead of card-style borders (for use inside Card) */
   embedded?: boolean;
@@ -37,6 +37,7 @@ export function ShiftList({
   emptyDescription = "Registra tu primera jornada.",
   emptyAction,
   showDelete = false,
+  showDuplicate = false,
   onDelete,
   embedded = false,
 }: ShiftListProps) {
@@ -47,9 +48,9 @@ export function ShiftList({
         description={emptyDescription}
         action={
           emptyAction ?? (
-            <Link to="/jornada/nueva">
-              <Button className="w-full">+ Nueva jornada</Button>
-            </Link>
+            <ButtonLink to="/jornada/nueva" className="w-full">
+              + Nueva jornada
+            </ButtonLink>
           )
         }
       />
@@ -72,6 +73,7 @@ export function ShiftList({
           <ShiftListItem
             shift={shift}
             showDelete={showDelete}
+            showDuplicate={showDuplicate}
             onDelete={onDelete}
             embedded={embedded}
           />
