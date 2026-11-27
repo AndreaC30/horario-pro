@@ -22,34 +22,49 @@
 /* ===== Light theme (default, no .dark class) ===== */
 :root {
   /* Superficies */
-  --bg: #f8fafc;
-  --bg-soft: #f1f5f9;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #f1f5f9;
-  --border: #e2e8f0;
-  --border-subtle: #cbd5e1;
+  --bg-rgb: 248 250 252; /* #f8fafc */
+  --bg: rgb(var(--bg-rgb));
+  --bg-soft-rgb: 241 245 249; /* #f1f5f9 */
+  --bg-soft: rgb(var(--bg-soft-rgb));
+  --bg-surface-rgb: 255 255 255; /* #ffffff */
+  --bg-surface: rgb(var(--bg-surface-rgb));
+  --bg-surface-elevated-rgb: 241 245 249; /* #f1f5f9 */
+  --bg-surface-elevated: rgb(var(--bg-surface-elevated-rgb));
+  --border-rgb: 226 232 240; /* #e2e8f0 */
+  --border: rgb(var(--border-rgb));
+  --border-subtle-rgb: 203 213 225; /* #cbd5e1 */
+  --border-subtle: rgb(var(--border-subtle-rgb));
   --border-hover: rgba(37, 99, 235, 0.28);
 
   /* Texto */
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-primary-rgb: 15 23 42; /* #0f172a */
+  --text-primary: rgb(var(--text-primary-rgb));
+  --text-secondary-rgb: 71 85 105; /* #475569 */
+  --text-secondary: rgb(var(--text-secondary-rgb));
+  --text-muted-rgb: 100 116 139; /* #64748b */
+  --text-muted: rgb(var(--text-muted-rgb));
 
   /* Acento azul WorkShift */
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent-rgb: 37 99 235; /* #2563eb */
+  --accent: rgb(var(--accent-rgb));
+  --accent-hover-rgb: 29 78 216; /* #1d4ed8 */
+  --accent-hover: rgb(var(--accent-hover-rgb));
   --accent-muted: rgba(37, 99, 235, 0.08);
   --accent-border: rgba(37, 99, 235, 0.32);
-  --accent-ink: #ffffff;
+  --accent-ink-rgb: 255 255 255; /* #ffffff */
+  --accent-ink: rgb(var(--accent-ink-rgb));
 
   /* Estados */
-  --success: #16a34a;
+  --success-rgb: 22 163 74; /* #16a34a */
+  --success: rgb(var(--success-rgb));
   --success-dim: #ecfdf5;
   --success-border: rgba(22, 163, 74, 0.35);
-  --warning: #d97706;
+  --warning-rgb: 217 119 6; /* #d97706 */
+  --warning: rgb(var(--warning-rgb));
   --warning-dim: #fffbeb;
   --warning-border: rgba(217, 119, 6, 0.35);
-  --danger: #dc2626;
+  --danger-rgb: 220 38 38; /* #dc2626 */
+  --danger: rgb(var(--danger-rgb));
   --danger-dim: #fef2f2;
   --danger-border: rgba(220, 38, 38, 0.35);
 
@@ -92,32 +107,32 @@
 
 /* ===== Dark theme (html.dark) — denso, azul WorkShift ===== */
 html.dark {
-  --bg: #070b1e;
-  --bg-soft: #0a1228;
-  --bg-surface: #0a194b;
-  --bg-surface-elevated: #12265c;
-  --border: #1a2d5c;
-  --border-subtle: #243a70;
+  --bg-rgb: 7 11 30; /* #070b1e */
+  --bg-soft-rgb: 10 18 40; /* #0a1228 */
+  --bg-surface-rgb: 10 25 75; /* #0a194b */
+  --bg-surface-elevated-rgb: 18 38 92; /* #12265c */
+  --border-rgb: 26 45 92; /* #1a2d5c */
+  --border-subtle-rgb: 36 58 112; /* #243a70 */
   --border-hover: rgba(59, 130, 246, 0.35);
 
-  --text-primary: #eef2ff;
-  --text-secondary: #b4c0e0;
-  --text-muted: #8b9bc4;
+  --text-primary-rgb: 238 242 255; /* #eef2ff */
+  --text-secondary-rgb: 180 192 224; /* #b4c0e0 */
+  --text-muted-rgb: 139 155 196; /* #8b9bc4 */
 
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
+  --accent-rgb: 59 130 246; /* #3b82f6 */
+  --accent-hover-rgb: 37 99 235; /* #2563eb */
   --accent-muted: rgba(59, 130, 246, 0.12);
   --accent-border: rgba(59, 130, 246, 0.35);
   /* Blanco sobre azul: mejor contraste que ink oscuro */
-  --accent-ink: #ffffff;
+  --accent-ink-rgb: 255 255 255; /* #ffffff */
 
-  --success: #34d399;
+  --success-rgb: 52 211 153; /* #34d399 */
   --success-dim: #0f2a22;
   --success-border: rgba(52, 211, 153, 0.35);
-  --warning: #fbbf24;
+  --warning-rgb: 251 191 36; /* #fbbf24 */
   --warning-dim: #2e2410;
   --warning-border: rgba(251, 191, 36, 0.3);
-  --danger: #fb7185;
+  --danger-rgb: 251 113 133; /* #fb7185 */
   --danger-dim: #301620;
   --danger-border: rgba(251, 113, 133, 0.32);
 
@@ -150,6 +165,17 @@ html.dark {
 
   #root {
     @apply min-h-dvh;
+  }
+
+  /* Foco visible común en todo lo pulsable (teclado). :where() no suma
+     especificidad: los componentes con su propio anillo de foco lo mantienen. */
+  :where(a, button, select, summary, [role="button"], [role="tab"], [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  :where(button):disabled {
+    cursor: not-allowed;
   }
 
   /* Guided tour: freeze page interaction (scroll/clicks go only to tour controls) */

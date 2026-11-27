@@ -239,7 +239,7 @@ export function LoginPage() {
 
           {!online ? <p className="text-sm text-warning">{OFFLINE_MESSAGE}</p> : null}
           {error ? (
-            <div className="rounded-lg border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger">
+            <div className="rounded-lg border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">
               {error}
             </div>
           ) : null}

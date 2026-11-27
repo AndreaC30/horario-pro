@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { Button } from "../ui/Button";
+import { ButtonLink } from "../ui/ButtonLink";
 import { listShifts } from "../../services/shiftService";
 
 const STORAGE_KEY = "workshift_today_reminder_date";
@@ -58,11 +58,9 @@ export function TodayReminderBanner() {
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-[var(--bg-soft)] px-3 py-2.5">
       <p className="text-sm text-text-primary">¿Registraste hoy?</p>
       <div className="flex gap-2">
-        <Link to="/jornada/nueva" state={{ from: "/dashboard" }} onClick={dismiss}>
-          <Button type="button" className="min-h-10">
-            Registrar
-          </Button>
-        </Link>
+        <ButtonLink to="/jornada/nueva" state={{ from: "/dashboard" }} onClick={dismiss} className="min-h-10">
+          Registrar
+        </ButtonLink>
         <Button type="button" variant="ghost" className="min-h-10" onClick={dismiss}>
           Más tarde
         </Button>

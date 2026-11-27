@@ -1,20 +1,10 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-
-type ButtonVariant = "primary" | "ghost" | "danger" | "secondary";
+import { buttonClass, type ButtonVariant } from "./buttonVariants";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   loading?: boolean;
   children: ReactNode;
-};
-
-const variants: Record<ButtonVariant, string> = {
-  primary: "btn-primary",
-  ghost: "btn-ghost",
-  danger:
-    "min-h-touch rounded-xl bg-danger/10 border border-danger/30 px-4 py-2.5 text-sm font-semibold text-danger transition-all duration-200 hover:bg-danger/20 active:scale-[0.97]",
-  secondary:
-    "min-h-touch rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary transition-all duration-200 hover:bg-surface-elevated active:scale-[0.97]",
 };
 
 export function Button({
@@ -25,11 +15,9 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const base = variants[variant];
-
   return (
     <button
-      className={`${base} ${className}`.trim()}
+      className={buttonClass(variant, className)}
       disabled={disabled || loading}
       {...props}
     >

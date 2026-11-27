@@ -159,7 +159,7 @@ export function LandingPage() {
         </section>
 
         {/* Herramientas */}
-        <section className="relative z-10 border-t border-border/70 bg-[var(--bg-soft)]/60">
+        <section className="relative z-10 border-t border-border/70 bg-background-soft/60">
           <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16">
             <div className="mx-auto mb-10 max-w-2xl text-center">
               <p className={TYPE_EYEBROW}>En la palma de la mano</p>

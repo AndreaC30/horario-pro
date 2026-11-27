@@ -213,8 +213,13 @@ export function ShiftQuickForm({
             }}
             required
             aria-invalid={Boolean(fieldErrors.start)}
+            aria-describedby={fieldErrors.start ? "start_time_error" : undefined}
           />
-          {fieldErrors.start ? <p className="mt-1 text-sm text-danger">{fieldErrors.start}</p> : null}
+          {fieldErrors.start ? (
+            <p id="start_time_error" className="mt-1 text-sm text-danger">
+              {fieldErrors.start}
+            </p>
+          ) : null}
         </div>
         <div>
           <Label htmlFor="end_time">Hora fin</Label>
@@ -228,8 +233,13 @@ export function ShiftQuickForm({
             }}
             required
             aria-invalid={Boolean(fieldErrors.end)}
+            aria-describedby={fieldErrors.end ? "end_time_error" : undefined}
           />
-          {fieldErrors.end ? <p className="mt-1 text-sm text-danger">{fieldErrors.end}</p> : null}
+          {fieldErrors.end ? (
+            <p id="end_time_error" className="mt-1 text-sm text-danger">
+              {fieldErrors.end}
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -307,8 +317,13 @@ export function ShiftQuickForm({
               }
             }}
             aria-invalid={Boolean(fieldErrors.break)}
+            aria-describedby={fieldErrors.break ? "break_minutes_error" : undefined}
           />
-          {fieldErrors.break ? <p className="mt-1 text-sm text-danger">{fieldErrors.break}</p> : null}
+          {fieldErrors.break ? (
+            <p id="break_minutes_error" className="mt-1 text-sm text-danger">
+              {fieldErrors.break}
+            </p>
+          ) : null}
         </div>
 
         <label className="flex min-h-touch cursor-pointer items-center gap-2 text-sm font-medium text-text-primary">
@@ -360,7 +375,11 @@ export function ShiftQuickForm({
       </Collapsible>
 
       {!online ? <p className="text-sm text-warning">{OFFLINE_MESSAGE}</p> : null}
-      {submitError ? <p className="text-sm text-danger">{submitError}</p> : null}
+      {submitError ? (
+        <p className="text-sm text-danger" role="alert">
+          {submitError}
+        </p>
+      ) : null}
 
       <Button type="submit" className="w-full" loading={loading} disabled={!online}>
         Guardar jornada
