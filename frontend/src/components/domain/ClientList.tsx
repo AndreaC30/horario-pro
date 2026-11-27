@@ -1,8 +1,7 @@
 import type { Client } from "../../types/api";
 import { formatMoney } from "../../utils/money";
 import { EmptyState } from "../ui/EmptyState";
-import { Link } from "react-router-dom";
-import { Button } from "../ui/Button";
+import { ButtonLink } from "../ui/ButtonLink";
 
 type ClientListProps = {
   clients: Client[];
@@ -32,9 +31,9 @@ export function ClientList({
         }
         action={
           showArchived ? undefined : (
-            <Link to="/clientes/nuevo">
-              <Button className="w-full">+ Nuevo cliente</Button>
-            </Link>
+            <ButtonLink to="/clientes/nuevo" className="w-full">
+              + Nuevo cliente
+            </ButtonLink>
           )
         }
       />

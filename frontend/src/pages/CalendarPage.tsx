@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { PiCaretLeft, PiCaretRight } from "react-icons/pi";
 
 import { ShiftList } from "../components/domain/ShiftList";
-import { Button } from "../components/ui/Button";
+import { ButtonLink } from "../components/ui/ButtonLink";
 import { ErrorBanner } from "../components/ui/ErrorBanner";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { useShifts } from "../hooks/useShifts";
@@ -131,7 +130,7 @@ export function CalendarPage() {
               disabled={isCurrentMonth}
               className={`min-h-touch min-w-touch rounded-lg p-2 transition ${
                 isCurrentMonth
-                  ? "cursor-default text-text-muted"
+                  ? "cursor-not-allowed text-text-muted opacity-40"
                   : "text-text-secondary hover:bg-[var(--bg-soft)] hover:text-text-primary"
               }`}
               aria-label="Mes siguiente"
@@ -232,9 +231,9 @@ export function CalendarPage() {
             emptyTitle="Sin jornadas"
             emptyDescription="No hay jornadas este día."
             emptyAction={
-              <Link to="/jornada/nueva" state={{ from: "/calendario" }}>
-                <Button className="w-full">+ Nueva jornada</Button>
-              </Link>
+              <ButtonLink to="/jornada/nueva" state={{ from: "/calendario" }} className="w-full">
+                + Nueva jornada
+              </ButtonLink>
             }
             embedded
           />

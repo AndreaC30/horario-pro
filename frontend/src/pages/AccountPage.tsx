@@ -100,7 +100,7 @@ export function AccountPage() {
               maxLength={120}
             />
           </div>
-          {profileError ? <p className="text-sm text-danger">{profileError}</p> : null}
+          {profileError ? <p className="text-sm text-danger" role="alert">{profileError}</p> : null}
           {profileMsg ? <p className="text-sm text-text-secondary">{profileMsg}</p> : null}
           <Button type="submit" loading={savingProfile}>
             Guardar nombre
@@ -146,7 +146,7 @@ export function AccountPage() {
               minLength={8}
             />
           </div>
-          {passwordError ? <p className="text-sm text-danger">{passwordError}</p> : null}
+          {passwordError ? <p className="text-sm text-danger" role="alert">{passwordError}</p> : null}
           {passwordMsg ? <p className="text-sm text-text-secondary">{passwordMsg}</p> : null}
           <Button type="submit" variant="secondary" loading={savingPassword}>
             Cambiar contraseña

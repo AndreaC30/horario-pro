@@ -61,6 +61,8 @@ export function ClientSelect({ clients, value, onChange, error, onNewClient }: C
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         required
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? "client_id_error" : undefined}
       >
         <option value="" disabled>
           Selecciona un cliente
@@ -71,7 +73,11 @@ export function ClientSelect({ clients, value, onChange, error, onNewClient }: C
           </option>
         ))}
       </select>
-      {error ? <p className="text-sm text-danger">{error}</p> : null}
+      {error ? (
+        <p id="client_id_error" className="text-sm text-danger">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

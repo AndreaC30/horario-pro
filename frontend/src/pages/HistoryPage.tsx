@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { PiCaretLeft, PiCaretRight } from "react-icons/pi";
 
 import { ShiftList } from "../components/domain/ShiftList";
 import { Button } from "../components/ui/Button";
+import { ButtonLink } from "../components/ui/ButtonLink";
 import { ErrorBanner } from "../components/ui/ErrorBanner";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { ConfirmModal } from "../components/ui/ConfirmModal";
@@ -157,7 +157,7 @@ export function HistoryPage() {
               disabled={isCurrentMonth}
               className={`min-h-touch min-w-touch rounded-lg p-2 transition ${
                 isCurrentMonth
-                  ? "cursor-default text-text-muted"
+                  ? "cursor-not-allowed text-text-muted opacity-40"
                   : "text-text-secondary hover:bg-[var(--bg-soft)] hover:text-text-primary"
               }`}
               aria-label="Mes siguiente"
@@ -249,13 +249,11 @@ export function HistoryPage() {
           <Button type="button" variant="secondary" loading={exporting} onClick={() => void handleExport()}>
             Exportar CSV
           </Button>
-          <Link to="/calendario" className="contents">
-            <Button type="button" variant="ghost">
-              Ver calendario
-            </Button>
-          </Link>
+          <ButtonLink to="/calendario" variant="ghost">
+            Ver calendario
+          </ButtonLink>
         </div>
-        {exportError ? <p className="text-sm text-danger">{exportError}</p> : null}
+        {exportError ? <p className="text-sm text-danger" role="alert">{exportError}</p> : null}
       </section>
 
       <section className="space-y-3">
@@ -280,9 +278,9 @@ export function HistoryPage() {
                 setToDelete(shift);
               }}
               emptyAction={
-                <Link to="/jornada/nueva" state={{ from: "/historial" }}>
-                  <Button className="w-full">+ Nueva jornada</Button>
-                </Link>
+                <ButtonLink to="/jornada/nueva" state={{ from: "/historial" }} className="w-full">
+                  + Nueva jornada
+                </ButtonLink>
               }
             />
           </div>

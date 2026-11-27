@@ -1,3 +1,12 @@
+/**
+ * Colores con soporte de opacidad (`bg-danger/10`, `border-border/70`…).
+ * Cada token tiene en index.css una variable `--x-rgb` con el triplete
+ * "R G B"; así Tailwind puede generar `rgb(R G B / 0.1)`. Si un color se
+ * define como `var(--x)` a secas, Tailwind 3 NO genera las clases con `/NN`.
+ * `primary.muted` y `border.strong` ya llevan transparencia: no usar `/NN` con ellos.
+ */
+const withAlpha = (name) => `rgb(var(--${name}-rgb) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: "class",
@@ -5,28 +14,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--bg)",
+        background: {
+          DEFAULT: withAlpha("bg"),
+          soft: withAlpha("bg-soft"),
+        },
         surface: {
-          DEFAULT: "var(--bg-surface)",
-          elevated: "var(--bg-surface-elevated)",
+          DEFAULT: withAlpha("bg-surface"),
+          elevated: withAlpha("bg-surface-elevated"),
         },
         border: {
-          DEFAULT: "var(--border)",
+          DEFAULT: withAlpha("border"),
+          subtle: withAlpha("border-subtle"),
           strong: "var(--border-hover)",
         },
         primary: {
-          DEFAULT: "var(--accent)",
-          hover: "var(--accent-hover)",
-          foreground: "var(--accent-ink)",
+          DEFAULT: withAlpha("accent"),
+          hover: withAlpha("accent-hover"),
+          foreground: withAlpha("accent-ink"),
           muted: "var(--accent-muted)",
         },
-        success: "var(--success)",
-        warning: "var(--warning)",
-        danger: "var(--danger)",
+        success: withAlpha("success"),
+        warning: withAlpha("warning"),
+        danger: withAlpha("danger"),
         text: {
-          primary: "var(--text-primary)",
-          secondary: "var(--text-secondary)",
-          muted: "var(--text-muted)",
+          primary: withAlpha("text-primary"),
+          secondary: withAlpha("text-secondary"),
+          muted: withAlpha("text-muted"),
         },
       },
       maxWidth: {

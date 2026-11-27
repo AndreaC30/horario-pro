@@ -5,7 +5,7 @@ import { registerSW } from "virtual:pwa-register";
 
 import App from "./App";
 import { AuthProvider } from "./hooks/useAuth";
-import { ThemeProvider } from "./hooks/useTheme";
+import { ThemeProvider } from "./hooks/ThemeProvider";
 import "./index.css";
 
 // Apply initial dark class before React hydrates (prevents flash)

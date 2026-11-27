@@ -1,9 +1,8 @@
 import { motion } from "motion/react";
-import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 
 import type { Shift } from "../../types/api";
-import { Button } from "../ui/Button";
+import { ButtonLink } from "../ui/ButtonLink";
 import { EmptyState } from "../ui/EmptyState";
 import { ShiftListItem } from "./ShiftListItem";
 
@@ -49,9 +48,9 @@ export function ShiftList({
         description={emptyDescription}
         action={
           emptyAction ?? (
-            <Link to="/jornada/nueva">
-              <Button className="w-full">+ Nueva jornada</Button>
-            </Link>
+            <ButtonLink to="/jornada/nueva" className="w-full">
+              + Nueva jornada
+            </ButtonLink>
           )
         }
       />

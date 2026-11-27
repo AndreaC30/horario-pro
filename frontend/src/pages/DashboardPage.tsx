@@ -7,7 +7,7 @@ import { DrivingExtrasSummary } from "../components/domain/DrivingExtrasSummary"
 import { TodayReminderBanner } from "../components/domain/TodayReminderBanner";
 import { ShiftList } from "../components/domain/ShiftList";
 import { StatCard } from "../components/domain/StatCard";
-import { Button } from "../components/ui/Button";
+import { ButtonLink } from "../components/ui/ButtonLink";
 import { EmptyState } from "../components/ui/EmptyState";
 import { ErrorBanner } from "../components/ui/ErrorBanner";
 import { Fab } from "../components/ui/Fab";
@@ -105,11 +105,9 @@ export function DashboardPage() {
                 <p className={TYPE_BODY}>
                   Cuando registres una jornada, aquí verás las horas y el estimado del día.
                 </p>
-                <Link to="/jornada/nueva" state={{ from: "/dashboard" }} className="mt-2 inline-block sm:hidden">
-                  <Button type="button" className="w-full">
-                    + Nueva jornada
-                  </Button>
-                </Link>
+                <ButtonLink to="/jornada/nueva" state={{ from: "/dashboard" }} className="mt-2 sm:hidden">
+                  + Nueva jornada
+                </ButtonLink>
               </div>
             ) : (
               <div>
@@ -149,7 +147,7 @@ export function DashboardPage() {
                 disabled={isCurrentMonth}
                 className={`min-h-touch min-w-touch rounded-lg p-2 transition ${
                   isCurrentMonth
-                    ? "cursor-default text-text-muted"
+                    ? "cursor-not-allowed text-text-muted opacity-40"
                     : "text-text-secondary hover:bg-[var(--bg-soft)] hover:text-text-primary"
                 }`}
                 aria-label="Mes siguiente"
@@ -171,9 +169,9 @@ export function DashboardPage() {
               suffix="€"
             />
             <div className="col-span-2 hidden sm:col-span-2 sm:block lg:col-span-1 lg:flex lg:items-stretch">
-              <Link to="/jornada/nueva" state={{ from: "/dashboard" }} className="block w-full lg:flex lg:flex-1">
-                <Button className="h-full min-h-touch w-full">+ Nueva jornada</Button>
-              </Link>
+              <ButtonLink to="/jornada/nueva" state={{ from: "/dashboard" }} className="flex w-full lg:flex-1">
+                + Nueva jornada
+              </ButtonLink>
             </div>
           </div>
 
@@ -238,14 +236,12 @@ export function DashboardPage() {
                 description="Crea un cliente y registra tu primera jornada. Tardarás menos de un minuto."
                 action={
                   <div className="flex w-full flex-col gap-2">
-                    <Link to="/clientes/nuevo" state={{ from: "/dashboard" }}>
-                      <Button variant="secondary" className="w-full">
-                        + Nuevo cliente
-                      </Button>
-                    </Link>
-                    <Link to="/jornada/nueva" state={{ from: "/dashboard" }}>
-                      <Button className="w-full">+ Nueva jornada</Button>
-                    </Link>
+                    <ButtonLink to="/clientes/nuevo" state={{ from: "/dashboard" }} variant="secondary" className="w-full">
+                      + Nuevo cliente
+                    </ButtonLink>
+                    <ButtonLink to="/jornada/nueva" state={{ from: "/dashboard" }} className="w-full">
+                      + Nueva jornada
+                    </ButtonLink>
                   </div>
                 }
               />

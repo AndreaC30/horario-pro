@@ -47,7 +47,7 @@ export function ShiftListItem({
         to={`/jornada/${shift.id}`}
         state={{ from: location.pathname }}
         className={`flex min-h-[2.75rem] flex-1 items-center gap-3 rounded-xl px-2 py-2 transition-colors ${
-          embedded ? "hover:bg-accent-muted/50" : "list-item"
+          embedded ? "hover:bg-primary-muted" : "list-item"
         }`}
       >
         <span
