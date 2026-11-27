@@ -25,6 +25,7 @@ export default {
         border: {
           DEFAULT: withAlpha("border"),
           subtle: withAlpha("border-subtle"),
+          field: withAlpha("field-border"),
           strong: "var(--border-hover)",
         },
         primary: {
@@ -32,6 +33,8 @@ export default {
           hover: withAlpha("accent-hover"),
           foreground: withAlpha("accent-ink"),
           muted: "var(--accent-muted)",
+          solid: withAlpha("accent-solid"),
+          "solid-hover": withAlpha("accent-solid-hover"),
         },
         success: withAlpha("success"),
         warning: withAlpha("warning"),
@@ -42,14 +45,24 @@ export default {
           muted: withAlpha("text-muted"),
         },
       },
+      // Escala de letra más grande (criterio: legible para personas mayores).
+      // Nada por debajo de 14 px; el texto normal (text-base) es de 18 px.
+      fontSize: {
+        xs: ["0.875rem", { lineHeight: "1.35rem" }], // 14 px
+        sm: ["1rem", { lineHeight: "1.5rem" }], // 16 px
+        base: ["1.125rem", { lineHeight: "1.7rem" }], // 18 px
+        lg: ["1.25rem", { lineHeight: "1.8rem" }], // 20 px
+        xl: ["1.375rem", { lineHeight: "1.9rem" }], // 22 px
+      },
       maxWidth: {
         app: "36rem",
       },
       minHeight: {
-        touch: "2.75rem",
+        touch: "3rem", // 48 px
+        "touch-lg": "3.5rem", // 56 px: botones principales
       },
       minWidth: {
-        touch: "2.75rem",
+        touch: "3rem",
       },
       borderRadius: {
         xl2: "14px",

@@ -13,7 +13,7 @@ export function Fab({ to, label }: FabProps) {
     <Link
       to={to}
       state={{ from: location.pathname }}
-      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-fab transition-all duration-200 ease-out hover:bg-primary-hover active:scale-95 animate-pulse-soft"
+      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-primary-solid text-primary-foreground shadow-fab transition-all duration-200 ease-out hover:bg-primary-solid-hover active:scale-95 animate-pulse-soft"
       aria-label={label}
     >
       <IoAdd className="h-6 w-6" />

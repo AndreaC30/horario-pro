@@ -42,11 +42,11 @@ export function ShiftListItem({
   };
 
   return (
-    <div className="flex items-stretch gap-1">
+    <div className="flex flex-wrap items-stretch gap-1 sm:flex-nowrap">
       <Link
         to={`/jornada/${shift.id}`}
         state={{ from: location.pathname }}
-        className={`flex min-h-[2.75rem] flex-1 items-center gap-3 rounded-xl px-2 py-2 transition-colors ${
+        className={`flex min-h-touch min-w-0 flex-1 basis-full items-center gap-3 rounded-xl px-2 py-2 transition-colors sm:basis-0 ${
           embedded ? "hover:bg-primary-muted" : "list-item"
         }`}
       >
@@ -70,20 +70,20 @@ export function ShiftListItem({
         <Link
           to="/jornada/nueva"
           state={duplicateState}
-          className="flex min-h-touch min-w-[2.75rem] items-center justify-center rounded-lg px-2 text-sm font-medium text-text-secondary no-underline transition-colors hover:bg-[var(--bg-soft)] hover:text-text-primary"
-          aria-label={`Duplicar jornada de ${shift.client.name}`}
+          className="ml-auto flex min-h-touch min-w-touch items-center justify-center rounded-lg px-3 text-base font-medium text-text-secondary no-underline sm:ml-0 transition-colors hover:bg-[var(--bg-soft)] hover:text-text-primary"
+          aria-label={`Copiar jornada de ${shift.client.name}`}
         >
-          Duplicar
+          Copiar
         </Link>
       ) : null}
       {showDelete && onDelete ? (
         <button
           type="button"
-          className="min-h-touch min-w-[2.75rem] rounded-lg px-2 text-sm text-danger transition-colors hover:bg-danger/10"
-          aria-label={`Eliminar jornada de ${shift.client.name}`}
+          className="min-h-touch min-w-touch rounded-lg px-3 text-base font-medium text-danger transition-colors hover:bg-danger/10"
+          aria-label={`Borrar jornada de ${shift.client.name}`}
           onClick={() => onDelete(shift)}
         >
-          Eliminar
+          Borrar
         </button>
       ) : null}
     </div>

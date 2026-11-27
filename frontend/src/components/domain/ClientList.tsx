@@ -27,7 +27,7 @@ export function ClientList({
         description={
           showArchived
             ? "Los clientes archivados aparecen aquí."
-            : "Añade un cliente para registrar jornadas."
+            : "Añade un cliente para apuntar jornadas."
         }
         action={
           showArchived ? undefined : (
@@ -59,11 +59,11 @@ export function ClientList({
                 <p className="truncate text-sm font-medium text-text-primary">
                   {client.name}
                   {archived ? (
-                    <span className="ml-2 font-mono text-[0.65rem] text-text-muted">Archivado</span>
+                    <span className="ml-2 text-sm text-text-secondary">Archivado</span>
                   ) : null}
                 </p>
-                <p className="truncate font-mono text-xs text-text-muted">
-                  {client.hourly_rate ? `${formatMoney(client.hourly_rate)}/h` : "Sin tarifa"}
+                <p className="truncate text-sm tabular-nums text-text-secondary">
+                  {client.hourly_rate ? `${formatMoney(client.hourly_rate)}/h` : "Sin precio por hora"}
                 </p>
               </div>
             </div>

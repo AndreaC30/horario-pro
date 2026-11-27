@@ -5,7 +5,7 @@ type LabelProps = {
 
 export function Label({ htmlFor, children }: LabelProps) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-text-secondary">
+    <label htmlFor={htmlFor} className="mb-2 block text-base font-medium text-text-primary">
       {children}
     </label>
   );

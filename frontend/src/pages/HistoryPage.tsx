@@ -174,7 +174,7 @@ export function HistoryPage() {
               type="button"
               className={`min-h-11 rounded-lg px-3 text-sm font-medium transition ${
                 presetId === f.id
-                  ? "bg-primary text-white"
+                  ? "bg-primary-solid text-primary-foreground"
                   : "bg-[var(--bg-soft)] text-text-primary hover:bg-[var(--bg-surface-elevated)]"
               }`}
               onClick={() => {
@@ -192,7 +192,7 @@ export function HistoryPage() {
             type="button"
             className={`min-h-11 rounded-lg px-3 text-sm font-medium transition ${
               clientFilterId !== ""
-                ? "bg-primary text-white"
+                ? "bg-primary-solid text-primary-foreground"
                 : "bg-[var(--bg-soft)] text-text-primary hover:bg-[var(--bg-surface-elevated)]"
             }`}
             onClick={() => {
@@ -247,7 +247,7 @@ export function HistoryPage() {
 
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="secondary" loading={exporting} onClick={() => void handleExport()}>
-            Exportar CSV
+            Descargar para Excel
           </Button>
           <ButtonLink to="/calendario" variant="ghost">
             Ver calendario
@@ -289,8 +289,8 @@ export function HistoryPage() {
 
       <ConfirmModal
         open={Boolean(toDelete)}
-        title="Eliminar jornada"
-        confirmLabel="Eliminar"
+        title="Borrar jornada"
+        confirmLabel="Borrar"
         loading={deleting}
         error={deleteError}
         onClose={() => {
@@ -301,7 +301,7 @@ export function HistoryPage() {
         }}
         onConfirm={() => void handleConfirmDelete()}
       >
-        ¿Eliminar la jornada del <strong className="text-text-primary">{deleteSummary}</strong>? No se puede deshacer.
+        ¿Borrar la jornada del <strong className="text-text-primary">{deleteSummary}</strong>? No se puede deshacer.
       </ConfirmModal>
     </div>
   );

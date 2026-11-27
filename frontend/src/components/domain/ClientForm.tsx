@@ -50,7 +50,7 @@ export function ClientForm({ initial, onSubmit, onCancel }: ClientFormProps) {
         <ColorPicker value={color} onChange={setColor} />
       </div>
       <div>
-        <Label htmlFor="hourly-rate">Tarifa / hora (€, opcional)</Label>
+        <Label htmlFor="hourly-rate">Precio por hora (€, opcional)</Label>
         <Input
           id="hourly-rate"
           type="number"

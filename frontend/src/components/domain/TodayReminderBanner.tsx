@@ -56,12 +56,12 @@ export function TodayReminderBanner() {
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-[var(--bg-soft)] px-3 py-2.5">
-      <p className="text-sm text-text-primary">¿Registraste hoy?</p>
+      <p className="text-base text-text-primary">¿Has trabajado hoy?</p>
       <div className="flex gap-2">
-        <ButtonLink to="/jornada/nueva" state={{ from: "/dashboard" }} onClick={dismiss} className="min-h-10">
-          Registrar
+        <ButtonLink to="/jornada/nueva" state={{ from: "/dashboard" }} onClick={dismiss}>
+          Apuntar jornada
         </ButtonLink>
-        <Button type="button" variant="ghost" className="min-h-10" onClick={dismiss}>
+        <Button type="button" variant="ghost" onClick={dismiss}>
           Más tarde
         </Button>
       </div>

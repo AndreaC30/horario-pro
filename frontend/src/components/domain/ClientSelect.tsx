@@ -15,7 +15,7 @@ export function ClientSelect({ clients, value, onChange, error, onNewClient }: C
   if (clients.length === 0) {
     return (
       <div className="rounded-xl border border-warning/30 bg-warning/10 px-3 py-3 text-sm text-warning">
-        <p>Crea tu primer cliente antes de registrar una jornada.</p>
+        <p>Crea tu primer cliente antes de apuntar una jornada.</p>
         {onNewClient ? (
           <button type="button" className="mt-2 font-semibold text-primary underline" onClick={onNewClient}>
             + Nuevo cliente
@@ -34,7 +34,7 @@ export function ClientSelect({ clients, value, onChange, error, onNewClient }: C
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <Label htmlFor="client_id">Cliente / lugar</Label>
+        <Label htmlFor="client_id">¿Para quién has trabajado?</Label>
         {onNewClient ? (
           <button
             type="button"

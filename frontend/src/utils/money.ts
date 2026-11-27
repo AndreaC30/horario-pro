@@ -23,7 +23,7 @@ export function formatEstimatedPay(
   const amount = value === null || value === undefined || value === "" ? 0 : Number(value);
 
   if (!hasRate && (Number.isNaN(amount) || amount === 0)) {
-    return "sin tarifa";
+    return "sin precio por hora";
   }
   if (Number.isNaN(amount)) {
     return "—";

@@ -185,7 +185,7 @@ export function ShiftQuickForm({
           >
             Repetir última jornada
           </Button>
-          {repeatHint ? <p className="text-xs text-text-secondary">{repeatHint}</p> : null}
+          {repeatHint ? <p className="text-sm text-text-secondary">{repeatHint}</p> : null}
         </div>
       ) : null}
 
@@ -202,7 +202,7 @@ export function ShiftQuickForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <Label htmlFor="start_time">Hora inicio</Label>
+          <Label htmlFor="start_time">Empecé a las</Label>
           <Input
             id="start_time"
             type="datetime-local"
@@ -222,7 +222,7 @@ export function ShiftQuickForm({
           ) : null}
         </div>
         <div>
-          <Label htmlFor="end_time">Hora fin</Label>
+          <Label htmlFor="end_time">Terminé a las</Label>
           <Input
             id="end_time"
             type="datetime-local"
@@ -246,10 +246,10 @@ export function ShiftQuickForm({
       {showQuickActions ? (
         <div className="flex flex-wrap gap-2">
           <button type="button" className={chipClass} onClick={() => applyDuration(8)}>
-            8 h
+            8 horas hasta ahora
           </button>
           <button type="button" className={chipClass} onClick={() => applyDuration(4)}>
-            4 h
+            4 horas hasta ahora
           </button>
           <button
             type="button"
@@ -259,7 +259,7 @@ export function ShiftQuickForm({
               markDirty();
             }}
           >
-            Fin = ahora
+            Terminé ahora
           </button>
           <button
             type="button"
@@ -269,7 +269,7 @@ export function ShiftQuickForm({
               markDirty();
             }}
           >
-            Inicio = ahora − 8 h
+            Empecé hace 8 horas
           </button>
         </div>
       ) : null}
@@ -278,29 +278,29 @@ export function ShiftQuickForm({
         <p className="rounded-xl bg-[var(--bg-soft)] px-3 py-2.5 text-sm text-text-secondary">
           {drivingEnabled ? (
             <>
-              Conducción:{" "}
+              Pago por conducción:{" "}
               <strong className="text-text-primary">
                 {drivingNum > 0 ? formatMoney(drivingNum) : "indica el importe"}
               </strong>
             </>
           ) : (
             <>
-              Vista previa:{" "}
+              Resumen:{" "}
               <strong className="tabular-nums text-text-primary">{formatHours(preview.hours)}</strong>
               {" · "}
               <strong className="tabular-nums text-text-primary">
                 {preview.pay !== null
                   ? formatEstimatedPay(preview.pay, selectedClient?.hourly_rate)
-                  : "sin tarifa"}
+                  : "sin precio por hora"}
               </strong>
             </>
           )}
         </p>
       ) : null}
 
-      <Collapsible label="Opciones (descanso, notas, conducción)">
+      <Collapsible label="Más datos: descanso, notas y conducción">
         <div>
-          <Label htmlFor="break_minutes">Descanso (min)</Label>
+          <Label htmlFor="break_minutes">Descanso (minutos)</Label>
           <Input
             id="break_minutes"
             type="number"
@@ -326,10 +326,10 @@ export function ShiftQuickForm({
           ) : null}
         </div>
 
-        <label className="flex min-h-touch cursor-pointer items-center gap-2 text-sm font-medium text-text-primary">
+        <label className="flex min-h-touch cursor-pointer items-center gap-3 text-base font-medium text-text-primary">
           <input
             type="checkbox"
-            className="h-5 w-5 rounded border-border accent-primary"
+            className="h-6 w-6 rounded border-border accent-primary"
             checked={drivingEnabled}
             onChange={(e) => {
               setDrivingEnabled(e.target.checked);
@@ -339,12 +339,12 @@ export function ShiftQuickForm({
               markDirty();
             }}
           />
-          Conducción
+          He conducido (se paga aparte)
         </label>
 
         {drivingEnabled ? (
           <div>
-            <Label htmlFor="driving_extra">Extra conducción (€)</Label>
+            <Label htmlFor="driving_extra">Pago por conducción (€)</Label>
             <Input
               id="driving_extra"
               type="number"

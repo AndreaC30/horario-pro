@@ -85,7 +85,7 @@ export function ClientEarningsBreakdown({
                 />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium text-text-primary">{row.client_name}</p>
-                  <p className="font-mono text-xs text-text-secondary">
+                  <p className="text-sm tabular-nums text-text-secondary">
                     {formatHours(row.hours)}
                     {row.shift_count > 1 ? ` · ${row.shift_count} jornadas` : " · 1 jornada"}
                     {Number(row.driving_extras) > 0

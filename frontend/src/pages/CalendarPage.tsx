@@ -145,7 +145,7 @@ export function CalendarPage() {
 
         {!loading && !error ? (
           <div className="space-y-3">
-            <div className="grid grid-cols-7 gap-1.5 px-0.5 text-center font-mono text-[0.65rem] tracking-wide text-text-muted">
+            <div className="grid grid-cols-7 gap-1.5 px-0.5 text-center text-sm font-medium text-text-secondary">
               {weekdays.map((d) => (
                 <div key={d} className="py-1">
                   {d}
@@ -191,7 +191,7 @@ export function CalendarPage() {
                     <span
                       className={`flex h-7 w-7 items-center justify-center rounded-full text-sm tabular-nums ${
                         isToday
-                          ? "bg-primary font-semibold text-white"
+                          ? "bg-primary-solid font-semibold text-primary-foreground"
                           : selected
                             ? "font-semibold"
                             : "font-medium"

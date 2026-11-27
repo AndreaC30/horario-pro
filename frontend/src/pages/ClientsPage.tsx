@@ -68,7 +68,7 @@ export function ClientsPage() {
           <button
             type="button"
             className={`min-h-11 rounded-lg px-3 text-sm font-medium ${
-              !showArchived ? "bg-primary text-white" : "bg-[var(--bg-soft)] text-text-primary"
+              !showArchived ? "bg-primary-solid text-primary-foreground" : "bg-[var(--bg-soft)] text-text-primary"
             }`}
             onClick={() => setShowArchived(false)}
           >
@@ -77,7 +77,7 @@ export function ClientsPage() {
           <button
             type="button"
             className={`min-h-11 rounded-lg px-3 text-sm font-medium ${
-              showArchived ? "bg-primary text-white" : "bg-[var(--bg-soft)] text-text-primary"
+              showArchived ? "bg-primary-solid text-primary-foreground" : "bg-[var(--bg-soft)] text-text-primary"
             }`}
             onClick={() => setShowArchived(true)}
           >
@@ -111,14 +111,14 @@ export function ClientsPage() {
 
       <ConfirmModal
         open={Boolean(toDelete)}
-        title="Eliminar cliente"
-        confirmLabel="Eliminar"
+        title="Borrar cliente"
+        confirmLabel="Borrar"
         loading={deleting}
         error={deleteError}
         onClose={closeDeleteModal}
         onConfirm={() => void handleConfirmDelete()}
       >
-        ¿Eliminar <strong className="text-text-primary">{toDelete?.name}</strong>? Si tiene jornadas
+        ¿Borrar <strong className="text-text-primary">{toDelete?.name}</strong>? Si tiene jornadas
         registradas, archívalo en su lugar (el historial conserva el nombre).
       </ConfirmModal>
     </div>

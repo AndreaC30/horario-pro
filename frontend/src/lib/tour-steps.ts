@@ -12,31 +12,31 @@ export const WORKSHIFT_TOUR_STEPS: TourStep[] = [
   {
     target: "hoy",
     title: "Hoy",
-    body: "Aquí ves las horas y el estimado del día en cuanto registres una jornada.",
+    body: "Aquí ves las horas de hoy y lo que ganarás en cuanto apuntes una jornada.",
     path: "/dashboard",
   },
   {
     target: "mes",
     title: "Este mes",
-    body: "Totales del mes, semana en curso y acceso rápido a una nueva jornada.",
+    body: "Lo que llevas este mes y esta semana, y un botón para apuntar otra jornada.",
     path: "/dashboard",
   },
   {
     target: "jornada-form",
     title: "Nueva jornada",
-    body: "Elige cliente, horario y extras. Así se calculan horas e ingresos.",
+    body: "Elige para quién trabajaste y a qué horas. La app calcula las horas y lo que ganarás.",
     path: "/jornada/nueva",
   },
   {
     target: "nav-clientes",
     title: "Clientes",
-    body: "Alta de clientes, color y tarifa horaria para estimar lo que cobras.",
+    body: "Apunta a tus clientes con un color y, si quieres, su precio por hora.",
     path: "/clientes",
   },
   {
     target: "nav-historial",
     title: "Historial",
-    body: "Consulta y edita jornadas pasadas filtrando por fechas.",
+    body: "Mira y cambia las jornadas que ya apuntaste.",
     path: "/historial",
   },
 ];

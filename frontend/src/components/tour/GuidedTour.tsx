@@ -175,7 +175,7 @@ export function GuidedTour({ steps, onComplete, onSkip, onEnsurePath }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-2">
-          <p className="font-mono text-xs font-medium text-primary">
+          <p className="text-sm font-medium text-primary">
             {index + 1} / {steps.length}
             {scrolling ? " · Moviendo vista…" : ""}
           </p>

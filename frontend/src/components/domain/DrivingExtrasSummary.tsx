@@ -16,7 +16,7 @@ export function DrivingExtrasSummary({ today, week, month }: DrivingExtrasSummar
 
   return (
     <div>
-      <h3 className={TYPE_CARD_TITLE}>Extras conducción</h3>
+      <h3 className={TYPE_CARD_TITLE}>Pago por conducción</h3>
       <div className="grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-soft)] p-1">
         {cells.map((cell) => (
           <div key={cell.label} className="rounded-lg px-2 py-3 text-center">

@@ -54,7 +54,7 @@ test.describe("QA smoke UI (05-qa §10.1)", () => {
 
     await page.reload();
     await expect(page).toHaveURL(/\/dashboard/);
-    await expect(page.getByRole("button", { name: "+ Nueva jornada" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "+ Nueva jornada" })).toBeVisible();
   });
 
   test("UXM-02 CTA nueva jornada visible sin scroll", async ({ page }) => {
@@ -64,7 +64,7 @@ test.describe("QA smoke UI (05-qa §10.1)", () => {
     await page.getByLabel("Contraseña").fill(password);
     await page.getByRole("button", { name: "Entrar" }).click();
 
-    const cta = page.getByRole("button", { name: "+ Nueva jornada" });
+    const cta = page.getByRole("link", { name: "+ Nueva jornada" });
     await expect(cta).toBeVisible();
     const box = await cta.boundingBox();
     expect(box).not.toBeNull();
@@ -82,11 +82,11 @@ test.describe("QA smoke UI (05-qa §10.1)", () => {
     await expect(page.getByText("Periodo")).toBeVisible();
     await page.getByRole("button", { name: "Esta semana" }).click();
 
-    const deleteBtn = page.getByRole("button", { name: "Eliminar" }).first();
+    const deleteBtn = page.getByRole("button", { name: "Borrar" }).first();
     if (await deleteBtn.isVisible()) {
       await deleteBtn.click();
       await expect(page.getByRole("dialog")).toBeVisible();
-      await expect(page.getByText("Eliminar jornada")).toBeVisible();
+      await expect(page.getByText("Borrar jornada")).toBeVisible();
       await page.getByRole("button", { name: "Cancelar" }).click();
     }
   });
@@ -99,13 +99,13 @@ test.describe("QA smoke UI (05-qa §10.1)", () => {
     await page.getByLabel("Contraseña").fill(password);
     await page.getByRole("button", { name: "Entrar" }).click();
 
-    await page.getByRole("button", { name: "+ Nueva jornada" }).click();
+    await page.getByRole("link", { name: "+ Nueva jornada" }).click();
     const clientSelect = page.locator("#client_id");
     if ((await clientSelect.locator("option").count()) <= 1) {
       test.skip(true, "Sin clientes para probar XSS en notas");
     }
     await clientSelect.selectOption({ index: 1 });
-    await page.getByRole("button", { name: /Opciones/ }).click();
+    await page.getByRole("button", { name: /Más datos/ }).click();
     await page.getByLabel("Notas").fill(xss);
     await page.getByRole("button", { name: "Guardar jornada" }).click();
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 15_000 });

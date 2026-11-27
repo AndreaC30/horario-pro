@@ -120,7 +120,7 @@ export function ShiftFormPage() {
           {clients.length === 0 && !isEdit ? (
             <EmptyState
               title="Primero necesitas un cliente"
-              description="Crea al menos un cliente o lugar para poder registrar horas."
+              description="Crea al menos un cliente o lugar para poder apuntar horas."
               action={
                 <Button type="button" className="w-full" onClick={openNewClient}>
                   + Nuevo cliente

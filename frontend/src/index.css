@@ -35,13 +35,16 @@
   --border-subtle-rgb: 203 213 225; /* #cbd5e1 */
   --border-subtle: rgb(var(--border-subtle-rgb));
   --border-hover: rgba(37, 99, 235, 0.28);
+  /* Borde de campos y opciones: 3:1 como mínimo contra el fondo */
+  --field-border-rgb: 132 146 166; /* #8492a6: 3,16:1 sobre blanco */
+  --field-border: rgb(var(--field-border-rgb));
 
   /* Texto */
   --text-primary-rgb: 15 23 42; /* #0f172a */
   --text-primary: rgb(var(--text-primary-rgb));
   --text-secondary-rgb: 71 85 105; /* #475569 */
   --text-secondary: rgb(var(--text-secondary-rgb));
-  --text-muted-rgb: 100 116 139; /* #64748b */
+  --text-muted-rgb: 91 107 130; /* #5b6b82: 4,95:1 sobre --bg-soft */
   --text-muted: rgb(var(--text-muted-rgb));
 
   /* Acento azul WorkShift */
@@ -53,20 +56,26 @@
   --accent-border: rgba(37, 99, 235, 0.32);
   --accent-ink-rgb: 255 255 255; /* #ffffff */
   --accent-ink: rgb(var(--accent-ink-rgb));
+  /* Fondo de botones principales: siempre con contraste AA para texto blanco
+     (en oscuro --accent #3b82f6 solo daba 3,68:1). */
+  --accent-solid-rgb: 37 99 235; /* #2563eb, blanco encima 5,17:1 */
+  --accent-solid: rgb(var(--accent-solid-rgb));
+  --accent-solid-hover-rgb: 29 78 216; /* #1d4ed8, blanco encima 6,70:1 */
+  --accent-solid-hover: rgb(var(--accent-solid-hover-rgb));
 
   /* Estados */
-  --success-rgb: 22 163 74; /* #16a34a */
+  --success-rgb: 21 128 61; /* #15803d: 5,02:1 sobre blanco */
   --success: rgb(var(--success-rgb));
   --success-dim: #ecfdf5;
-  --success-border: rgba(22, 163, 74, 0.35);
-  --warning-rgb: 217 119 6; /* #d97706 */
+  --success-border: rgba(21, 128, 61, 0.35);
+  --warning-rgb: 180 83 9; /* #b45309: 5,02:1 sobre blanco */
   --warning: rgb(var(--warning-rgb));
   --warning-dim: #fffbeb;
-  --warning-border: rgba(217, 119, 6, 0.35);
-  --danger-rgb: 220 38 38; /* #dc2626 */
+  --warning-border: rgba(180, 83, 9, 0.35);
+  --danger-rgb: 185 28 28; /* #b91c1c: 6,47:1 sobre blanco */
   --danger: rgb(var(--danger-rgb));
   --danger-dim: #fef2f2;
-  --danger-border: rgba(220, 38, 38, 0.35);
+  --danger-border: rgba(185, 28, 28, 0.35);
 
   /* Sombras */
   --card-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
@@ -113,16 +122,17 @@ html.dark {
   --bg-surface-elevated-rgb: 18 38 92; /* #12265c */
   --border-rgb: 26 45 92; /* #1a2d5c */
   --border-subtle-rgb: 36 58 112; /* #243a70 */
-  --border-hover: rgba(59, 130, 246, 0.35);
+  --border-hover: rgba(96, 165, 250, 0.4);
+  --field-border-rgb: 90 120 184; /* #5a78b8: 3,84:1 sobre surface */
 
   --text-primary-rgb: 238 242 255; /* #eef2ff */
   --text-secondary-rgb: 180 192 224; /* #b4c0e0 */
   --text-muted-rgb: 139 155 196; /* #8b9bc4 */
 
-  --accent-rgb: 59 130 246; /* #3b82f6 */
-  --accent-hover-rgb: 37 99 235; /* #2563eb */
-  --accent-muted: rgba(59, 130, 246, 0.12);
-  --accent-border: rgba(59, 130, 246, 0.35);
+  --accent-rgb: 96 165 250; /* #60a5fa: texto e iconos, 6,59:1 sobre surface */
+  --accent-hover-rgb: 147 197 253; /* #93c5fd */
+  --accent-muted: rgba(96, 165, 250, 0.12);
+  --accent-border: rgba(96, 165, 250, 0.4);
   /* Blanco sobre azul: mejor contraste que ink oscuro */
   --accent-ink-rgb: 255 255 255; /* #ffffff */
 
@@ -156,8 +166,8 @@ html.dark {
   body {
     @apply min-h-dvh;
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.45;
+    font-size: 18px;
+    line-height: 1.5;
     background-color: var(--bg);
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
@@ -267,7 +277,7 @@ html.dark {
   /* ---- List item (separadores, no cajas) ---- */
   .list-item {
     display: flex;
-    min-height: 2.75rem;
+    min-height: 3rem;
     align-items: center;
     gap: 0.75rem;
     border-radius: 8px;
@@ -286,13 +296,13 @@ html.dark {
     position: relative;
     overflow: hidden;
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 3.5rem;
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    background-color: var(--accent);
-    padding: 0.625rem 1rem;
-    font-size: 0.875rem;
+    background-color: var(--accent-solid);
+    padding: 0.75rem 1.25rem;
+    font-size: 1.125rem;
     font-weight: 600;
     color: var(--accent-ink);
     transition: all 0.15s ease-out;
@@ -300,7 +310,7 @@ html.dark {
   }
 
   .btn-primary:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--accent-solid-hover);
     filter: brightness(1.05);
     box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
   }
@@ -342,12 +352,12 @@ html.dark {
 
   .btn-ghost {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 3rem;
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.8125rem;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: all 0.15s ease;
@@ -370,7 +380,7 @@ html.dark {
   /* ---- Input ---- */
   .input-field {
     @apply min-h-touch w-full rounded-lg px-3.5 py-2.5 text-base outline-none transition-all duration-200;
-    border: 1px solid var(--border-subtle);
+    border: 2px solid var(--field-border);
     background-color: var(--bg);
     color: var(--text-primary);
   }
@@ -387,14 +397,14 @@ html.dark {
   /* ---- Navigation ---- */
   .nav-link {
     display: flex;
-    min-height: 2.75rem;
-    min-width: 2.75rem;
+    min-height: 3.5rem;
+    min-width: 3rem;
     flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
     font-weight: 500;
     transition: color 0.15s ease;
   }

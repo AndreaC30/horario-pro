@@ -30,7 +30,7 @@ export function ProtectedRoute() {
   if (isLoading) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-background">
-        <p className="text-sm text-text-secondary">Cargando sesión…</p>
+        <p className="text-sm text-text-secondary">Cargando…</p>
       </div>
     );
   }

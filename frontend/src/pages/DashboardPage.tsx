@@ -103,7 +103,7 @@ export function DashboardPage() {
                   Sin horas hoy
                 </p>
                 <p className={TYPE_BODY}>
-                  Cuando registres una jornada, aquí verás las horas y el estimado del día.
+                  Cuando apuntes una jornada, aquí verás las horas y lo que ganarás hoy.
                 </p>
                 <ButtonLink to="/jornada/nueva" state={{ from: "/dashboard" }} className="mt-2 sm:hidden">
                   + Nueva jornada
@@ -113,7 +113,7 @@ export function DashboardPage() {
               <div>
                 <p className={TYPE_HERO_NUMBER}>{formatHours(data.today.hours)}</p>
                 <p className={`${TYPE_BODY} mt-1`}>
-                  Estimado{" "}
+                  Ganarás unos{" "}
                   <span className="font-semibold tabular-nums text-text-primary">
                     {formatMoney(data.today.estimated_money)}
                   </span>
@@ -187,7 +187,7 @@ export function DashboardPage() {
             este mes
           </p>
 
-          <p className="font-mono text-xs text-text-muted sm:text-sm">
+          <p className="text-sm text-text-secondary">
             Semana en curso ·{" "}
             <span className="tabular-nums text-text-secondary">{formatHours(data.week.hours)}</span>
             {" · "}
@@ -250,7 +250,7 @@ export function DashboardPage() {
                 <ShiftList shifts={data.recent_shifts} embedded />
                 <Link
                   to="/historial"
-                  className="mt-3 block text-center font-mono text-xs font-semibold uppercase tracking-wide text-primary transition-colors hover:text-primary-hover"
+                  className="mt-3 flex min-h-touch items-center justify-center text-base font-semibold text-primary underline-offset-4 transition-colors hover:text-primary-hover hover:underline"
                 >
                   Ver historial completo
                 </Link>

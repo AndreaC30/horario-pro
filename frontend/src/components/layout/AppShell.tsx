@@ -110,9 +110,9 @@ export function AppShell({ title, children }: AppShellProps) {
             ) : null}
             <div className="min-w-0">
               {hello && !showBack ? (
-                <p className="truncate font-mono text-[0.65rem] text-text-muted">Hola, {hello}</p>
+                <p className="truncate text-sm text-text-secondary">Hola, {hello}</p>
               ) : null}
-              <h1 className="truncate font-display text-lg font-semibold tracking-tight text-text-primary">
+              <h1 className="truncate font-display text-xl font-semibold tracking-tight text-text-primary">
                 {title}
               </h1>
             </div>

@@ -35,8 +35,8 @@ export function BottomNav() {
               `nav-link h-full ${isActive ? "nav-link-active" : "nav-link-inactive"}`
             }
           >
-            <Icon className="h-5 w-5" aria-hidden />
-            <span className="font-mono text-[0.65rem] font-medium tracking-wide">{label}</span>
+            <Icon className="h-6 w-6" aria-hidden />
+            <span className="text-xs font-medium">{label}</span>
           </NavLink>
         ))}
       </div>

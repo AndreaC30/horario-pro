@@ -62,8 +62,8 @@ export function ClientFormPage() {
         </h2>
         <p className={`${TYPE_BODY} mt-1`}>
           {isEdit
-            ? "Actualiza nombre, color o tarifa."
-            : "Nombre y color. La tarifa es opcional."}
+            ? "Cambia el nombre, el color o el precio por hora."
+            : "Nombre y color. El precio por hora es opcional."}
         </p>
       </div>
 
