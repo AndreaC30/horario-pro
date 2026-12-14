@@ -10,4 +10,8 @@ export function setToken(token: string): void {
 
 export function clearToken(): void {
   localStorage.removeItem(TOKEN_KEY);
+  // Los datos de la API en caché (service worker) no deben sobrevivir a la sesión.
+  if (typeof caches !== "undefined") {
+    void caches.delete("horario-api").catch(() => undefined);
+  }
 }

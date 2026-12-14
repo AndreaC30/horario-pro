@@ -47,11 +47,12 @@ En el VPS, cron diario (ajusta rutas y nombre del contenedor):
 
 ```bash
 chmod +x deploy/scripts/backup-postgres.sh
-0 3 * * * cd /ruta/horario-pro && ./deploy/scripts/backup-postgres.sh /var/backups/horariopro
+# Diario 03:30 — retención 15 días (no acumula dumps indefinidamente)
+30 3 * * * cd /root/horario-pro && RETENTION_DAYS=15 ./deploy/scripts/backup-postgres.sh /var/backups/horariopro >> /var/log/horariopro-backup.log 2>&1
 ```
 
-Variables opcionales: `POSTGRES_CONTAINER`, `RETENTION_DAYS` (default 30).  
-Probar restore al menos una vez en staging antes de confiar en producción (INF-502).
+Variables opcionales: `POSTGRES_CONTAINER` (default `horario-db`), `RETENTION_DAYS` (default **15**).  
+Probar restore al menos una vez en DB temporal antes de confiar en producción (INF-502).
 
 ## Smoke post-deploy (INF-406)
 

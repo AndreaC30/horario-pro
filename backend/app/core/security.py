@@ -16,10 +16,12 @@ def verify_password(plain_password: str, password_hash: str) -> bool:
     return bcrypt.checkpw(plain_password.encode("utf-8"), password_hash.encode("utf-8"))
 
 
-def create_access_token(subject: str, settings: Settings | None = None) -> str:
+def create_access_token(
+    subject: str, token_version: int = 0, settings: Settings | None = None
+) -> str:
     settings = settings or get_settings()
     expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
-    payload = {"sub": subject, "exp": expire}
+    payload = {"sub": subject, "exp": expire, "ver": token_version}
     return jwt.encode(payload, settings.secret_key, algorithm=ALGORITHM)
 
 

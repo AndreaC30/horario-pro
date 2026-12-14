@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 
 import { BrandLogo } from "../components/ui/BrandLogo";
+import { LegalFooterLinks } from "../components/legal/LegalDocumentLayout";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
 import { Label } from "../components/ui/Label";
@@ -28,6 +29,7 @@ export function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [password2, setPassword2] = useState("");
+  const [acceptTerms, setAcceptTerms] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -47,6 +49,7 @@ export function LoginPage() {
     setInfo(null);
     setPassword("");
     setPassword2("");
+    setAcceptTerms(false);
     if (next === "register") {
       setSearchParams({ mode: "register" }, { replace: true });
     } else if (next === "forgot") {
@@ -82,12 +85,16 @@ export function LoginPage() {
         setError("Las contraseñas no coinciden");
         return;
       }
+      if (!acceptTerms) {
+        setError("Debes aceptar los términos y la política de privacidad");
+        return;
+      }
     }
 
     setSubmitting(true);
     try {
       if (mode === "register") {
-        await register(email, password);
+        await register(email, password, acceptTerms);
       } else {
         await login(email, password);
       }
@@ -217,6 +224,33 @@ export function LoginPage() {
             </div>
           ) : null}
 
+          {mode === "register" ? (
+            <label
+              htmlFor="accept_terms"
+              className="flex min-h-touch cursor-pointer items-start gap-3 text-sm text-text-secondary"
+            >
+              <input
+                id="accept_terms"
+                type="checkbox"
+                className="mt-1 h-4 w-4 shrink-0 rounded border-border accent-primary"
+                checked={acceptTerms}
+                onChange={(e) => setAcceptTerms(e.target.checked)}
+                required
+              />
+              <span>
+                He leído y acepto los{" "}
+                <Link to="/terminos" className="font-medium text-primary no-underline hover:text-primary-hover">
+                  términos de uso
+                </Link>{" "}
+                y la{" "}
+                <Link to="/privacidad" className="font-medium text-primary no-underline hover:text-primary-hover">
+                  política de privacidad
+                </Link>
+                .
+              </span>
+            </label>
+          ) : null}
+
           {mode === "login" ? (
             <button
               type="button"
@@ -253,10 +287,11 @@ export function LoginPage() {
             {mode === "register"
               ? "Crear cuenta"
               : mode === "forgot"
-                ? "Enviar contraseña temporal"
+                ? "Enviar enlace"
                 : "Entrar"}
           </Button>
         </form>
+        <LegalFooterLinks className="mt-6 text-center" />
       </div>
     </div>
   );

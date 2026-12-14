@@ -11,6 +11,13 @@ services:
       CORS_ORIGINS: https://workshift.andreacruz.es,http://localhost:5173
       BOOTSTRAP_USER_EMAIL: ${BOOTSTRAP_USER_EMAIL:-}
       BOOTSTRAP_USER_PASSWORD: ${BOOTSTRAP_USER_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
     depends_on:
       horario-db:
         condition: service_healthy
