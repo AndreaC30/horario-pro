@@ -20,7 +20,7 @@ type AuthContextValue = {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string) => Promise<void>;
+  register: (email: string, password: string, acceptTerms: boolean) => Promise<void>;
   logout: () => void;
   persistToken: (token: string) => void;
   refresh: () => Promise<void>;
@@ -78,8 +78,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setStatus("authenticated");
   }, []);
 
-  const register = useCallback(async (email: string, password: string) => {
-    const data = await authService.register(email, password);
+  const register = useCallback(async (email: string, password: string, acceptTerms: boolean) => {
+    const data = await authService.register(email, password, acceptTerms);
     setToken(data.access_token);
     setUser(data.user);
     setStatus("authenticated");

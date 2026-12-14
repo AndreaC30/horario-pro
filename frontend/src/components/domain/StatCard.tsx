@@ -28,7 +28,7 @@ export function StatCard({ label, value, suffix = "h", subvalue, subSuffix = "â‚
         {label}
       </p>
       <p className="font-display text-xl font-semibold tabular-nums tracking-tight text-text-primary">
-        <AnimatedCounter value={Math.round(value * 10) / 10} suffix={suffix} />
+        <AnimatedCounter value={Math.round(value * 100) / 100} suffix={suffix} />
       </p>
       {subvalue !== undefined ? (
         <p className="mt-0.5 font-mono text-sm tabular-nums text-text-secondary">

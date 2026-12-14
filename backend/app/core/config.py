@@ -38,6 +38,17 @@ class Settings(BaseSettings):
     smtp_use_tls: bool = True
     smtp_use_ssl: bool = False
 
+    login_rate_limit_max_failures: int = 10
+    login_rate_limit_window_seconds: int = 900
+    forgot_password_rate_limit_max: int = 5
+    forgot_password_rate_limit_window_seconds: int = 900
+
+    legal_terms_version: str = "2026-08-28"
+    legal_contact_email: str = "workshiftsupport@gmail.com"
+
+    app_base_url: str = "http://localhost:5173"
+    password_reset_expire_minutes: int = 30
+
     @model_validator(mode="after")
     def validate_secret_key(self) -> "Settings":
         if self.environment == "production" and self.secret_key in ("", "change-me-in-production"):

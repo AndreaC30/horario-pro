@@ -103,17 +103,22 @@ def export_shifts_csv(
         writer.writerow(
             [
                 s.id,
-                s.client.name,
+                _csv_safe(s.client.name),
                 s.start_time.isoformat(),
                 s.end_time.isoformat(),
                 s.break_minutes,
                 str(s.worked_hours),
                 str(s.driving_extra),
                 "" if s.estimated_pay is None else str(s.estimated_pay),
-                s.notes or "",
+                _csv_safe(s.notes or ""),
             ],
         )
     return buf.getvalue()
+
+
+def _csv_safe(value: str) -> str:
+    """Evita inyección de fórmulas al abrir el CSV en Excel/Calc."""
+    return "'" + value if value[:1] in ("=", "+", "-", "@", "\t", "\r") else value
 
 
 def list_shifts(

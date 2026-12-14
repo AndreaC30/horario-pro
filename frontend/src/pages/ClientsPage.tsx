@@ -16,6 +16,7 @@ export function ClientsPage() {
   const [showArchived, setShowArchived] = useState(false);
   const { clients, loading, error, refresh, remove, archive, unarchive } = useClients(true);
   const [toDelete, setToDelete] = useState<Client | null>(null);
+  const [toArchive, setToArchive] = useState<Client | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
@@ -102,12 +103,27 @@ export function ClientsPage() {
                 setDeleteError(null);
                 setToDelete(client);
               }}
-              onArchive={(client) => void archive(client.id)}
+              onArchive={(client) => setToArchive(client)}
               onUnarchive={(client) => void unarchive(client.id)}
             />
           </div>
         ) : null}
       </section>
+
+      <ConfirmModal
+        open={Boolean(toArchive)}
+        title="Archivar cliente"
+        confirmVariant="primary"
+        confirmLabel="Archivar"
+        onClose={() => setToArchive(null)}
+        onConfirm={() => {
+          if (toArchive) void archive(toArchive.id);
+          setToArchive(null);
+        }}
+      >
+        ¿Archivar <strong className="text-text-primary">{toArchive?.name}</strong>? Dejará de salir al
+        crear jornadas, pero conservarás el historial y podrás restaurarlo.
+      </ConfirmModal>
 
       <ConfirmModal
         open={Boolean(toDelete)}
