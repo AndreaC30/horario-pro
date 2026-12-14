@@ -1,3 +1,6 @@
 # Añadir una sola vez en nginx.conf del proxy (bloque http { }), si no existe aún:
 limit_req_zone $binary_remote_addr zone=horario_api:10m rate=10r/s;
 limit_req_status 429;
+
+# Acceso, registro y recuperación de contraseña: 5 peticiones/min por IP (ráfaga 5).
+limit_req_zone $binary_remote_addr zone=horario_auth:10m rate=5r/m;

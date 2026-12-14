@@ -22,11 +22,9 @@ def estimated_pay(
     hourly_rate: Decimal | None,
     driving_extra: Decimal,
 ) -> Decimal | None:
-    if driving_extra > 0:
-        return driving_extra.quantize(MONEY_QUANT, rounding=ROUND_HALF_UP)
-
-    if hourly_rate is None:
+    base = Decimal("0")
+    if hourly_rate is not None:
+        base = worked_hours(start_time, end_time, break_minutes) * hourly_rate
+    elif driving_extra <= 0:
         return None
-
-    hours = worked_hours(start_time, end_time, break_minutes)
-    return (hours * hourly_rate).quantize(MONEY_QUANT, rounding=ROUND_HALF_UP)
+    return (base + driving_extra).quantize(MONEY_QUANT, rounding=ROUND_HALF_UP)

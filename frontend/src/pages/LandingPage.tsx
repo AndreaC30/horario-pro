@@ -9,8 +9,10 @@ import {
 } from "react-icons/pi";
 
 import { BrandLogo } from "../components/ui/BrandLogo";
+import { LegalFooterLinks } from "../components/legal/LegalDocumentLayout";
 import { Button } from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
+import { PRICING_VALUE_PROP } from "../lib/pricing";
 import { TYPE_BODY, TYPE_DISPLAY, TYPE_EYEBROW } from "../lib/typography";
 
 const FEATURES = [
@@ -134,14 +136,13 @@ export function LandingPage() {
                   Work<span className="text-primary">Shift</span>
                 </h1>
                 <p className={`${TYPE_BODY} mx-auto max-w-md text-base sm:text-lg lg:mx-0`}>
-                  Registra jornadas, clientes e ingresos estimados desde el móvil. Claro, rápido y
-                  pensado para quien trabaja por horas.
+                  {PRICING_VALUE_PROP}
                 </p>
               </div>
               <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
                 <Link to="/login?mode=register" className="sm:min-w-[10.5rem]">
                   <Button type="button" className="w-full">
-                    Empezar gratis
+                    Crear cuenta gratis
                   </Button>
                 </Link>
                 <Link to="/login" className="sm:min-w-[10.5rem]">
@@ -194,8 +195,8 @@ export function LandingPage() {
               <p className={TYPE_EYEBROW}>Listo cuando tú lo estés</p>
               <h2 className={`${TYPE_DISPLAY} mt-2`}>Empieza a registrar tu próxima jornada</h2>
               <p className={`${TYPE_BODY} mx-auto mt-3 max-w-lg`}>
-                Crea tu cuenta en un minuto. Sin recuperación por correo por ahora: guarda bien tu
-                contraseña y entra cuando quieras.
+                Crea tu cuenta en un minuto. Si olvidas la contraseña, puedes recuperarla por correo
+                desde la pantalla de acceso.
               </p>
               <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
                 <Link to="/login?mode=register">
@@ -218,6 +219,7 @@ export function LandingPage() {
         <p className="text-xs text-text-muted">
           WorkShift · control de horas e ingresos estimados
         </p>
+        <LegalFooterLinks className="mt-2" />
       </footer>
     </div>
   );

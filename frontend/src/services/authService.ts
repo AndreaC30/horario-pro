@@ -22,11 +22,11 @@ export function login(email: string, password: string) {
   });
 }
 
-export function register(email: string, password: string) {
+export function register(email: string, password: string, acceptTerms: boolean) {
   return apiRequest<LoginResponse>("/api/v1/auth/register", {
     method: "POST",
     skipAuth: true,
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email, password, accept_terms: acceptTerms }),
   });
 }
 
@@ -35,6 +35,14 @@ export function forgotPassword(email: string) {
     method: "POST",
     skipAuth: true,
     body: JSON.stringify({ email }),
+  });
+}
+
+export function resetPassword(token: string, newPassword: string) {
+  return apiRequest<void>("/api/v1/auth/reset-password", {
+    method: "POST",
+    skipAuth: true,
+    body: JSON.stringify({ token, new_password: newPassword }),
   });
 }
 

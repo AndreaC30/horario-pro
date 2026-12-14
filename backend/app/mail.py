@@ -42,12 +42,14 @@ def send_email(to_email: str, subject: str, body: str) -> None:
             smtp.send_message(msg)
 
 
-def send_forgot_password_email(to_email: str, temporary_password: str) -> None:
-    subject = "WorkShift — contraseña temporal"
+def send_password_reset_email(to_email: str, link: str, expire_minutes: int) -> None:
+    subject = "WorkShift — restablece tu contraseña"
     body = (
-        "Has solicitado recuperar el acceso a WorkShift.\n\n"
-        f"Tu contraseña temporal es: {temporary_password}\n\n"
-        "Entra con este correo y esa contraseña, y cámbiala desde Cuenta.\n\n"
+        "Has pedido restablecer la contraseña de WorkShift.\n\n"
+        f"Abre este enlace para elegir una contraseña nueva (válido {expire_minutes} minutos "
+        "y de un solo uso):\n\n"
+        f"{link}\n\n"
+        "Tu contraseña actual sigue siendo válida hasta que guardes una nueva.\n"
         "Si no has sido tú, ignora este mensaje.\n"
     )
     send_email(to_email, subject, body)
