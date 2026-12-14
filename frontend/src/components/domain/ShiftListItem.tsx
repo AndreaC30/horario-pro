@@ -28,6 +28,9 @@ export function ShiftListItem({
   });
   const driving = Number(shift.driving_extra);
   const drivingLabel = driving > 0 ? ` · +${formatMoney(driving)} conducción` : "";
+  const breakLabel =
+    shift.break_minutes > 0 ? ` · ${shift.break_minutes} min descanso` : "";
+  const notesSummary = shift.notes?.trim() ?? "";
 
   const duplicateState = {
     from: location.pathname,
@@ -59,8 +62,12 @@ export function ShiftListItem({
           <p className="truncate text-sm font-medium text-text-primary">{shift.client.name}</p>
           <p className="text-xs text-text-secondary">
             {date} · {formatHours(shift.worked_hours)}
+            {breakLabel}
             {drivingLabel}
           </p>
+          {notesSummary ? (
+            <p className="mt-0.5 line-clamp-2 text-xs text-text-secondary">{notesSummary}</p>
+          ) : null}
         </div>
         <p className="text-sm font-semibold tabular-nums text-text-primary">
           {formatEstimatedPay(shift.estimated_pay, shift.client.hourly_rate)}

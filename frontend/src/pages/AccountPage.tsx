@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { IoHelpCircleOutline, IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
 
 import { Button } from "../components/ui/Button";
+import { LegalFooterLinks } from "../components/legal/LegalDocumentLayout";
 import { Input } from "../components/ui/Input";
 import { Label } from "../components/ui/Label";
 import { useAuth } from "../hooks/useAuth";
@@ -177,6 +178,22 @@ export function AccountPage() {
             Abrir calendario
           </Link>
         </p>
+      </section>
+
+      <section className="space-y-2">
+        <h3 className="text-sm font-semibold text-text-primary">Privacidad y datos</h3>
+        <p className={`${TYPE_BODY} px-0`}>
+          Puedes exportar tus jornadas en CSV desde{" "}
+          <Link to="/historial" className="font-medium text-primary no-underline hover:text-primary-hover">
+            Historial
+          </Link>
+          . Para eliminar la cuenta, contacta por email (ver{" "}
+          <Link to="/privacidad" className="font-medium text-primary no-underline hover:text-primary-hover">
+            privacidad
+          </Link>
+          ).
+        </p>
+        <LegalFooterLinks />
       </section>
 
       <Button type="button" variant="ghost" className="w-full text-danger" onClick={handleLogout}>

@@ -15,19 +15,18 @@ import { SkeletonBlock } from "../components/ui/SkeletonBlock";
 import { useDashboard } from "../hooks/useDashboard";
 import { TYPE_BODY, TYPE_DISPLAY, TYPE_EYEBROW, TYPE_HERO_NUMBER } from "../lib/typography";
 import { formatMoney } from "../utils/money";
+import { capitalizeFirst } from "../utils/text";
 import { formatHours } from "../utils/time";
 
 function todayLabel(): string {
-  return new Date().toLocaleDateString("es-ES", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
+  return capitalizeFirst(
+    new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }),
+  );
 }
 
 function monthLabel(year: number, month: number): string {
   const date = new Date(year, month - 1, 1);
-  return date.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+  return capitalizeFirst(date.toLocaleDateString("es-ES", { month: "long", year: "numeric" }));
 }
 
 function isCurrentOrFuture(year: number, month: number): boolean {
@@ -91,7 +90,7 @@ export function DashboardPage() {
         <section aria-labelledby="section-hoy" className="space-y-3" data-tour="hoy">
           <div>
             <p className={TYPE_EYEBROW}>Hoy</p>
-            <h2 id="section-hoy" className={`${TYPE_DISPLAY} mt-0.5 capitalize`}>
+            <h2 id="section-hoy" className={`${TYPE_DISPLAY} mt-0.5`}>
               {todayLabel()}
             </h2>
           </div>
@@ -130,7 +129,7 @@ export function DashboardPage() {
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className={TYPE_EYEBROW}>Este mes</p>
-              <h2 id="section-mes" className={`${TYPE_DISPLAY} mt-0.5 capitalize`}>
+              <h2 id="section-mes" className={`${TYPE_DISPLAY} mt-0.5`}>
                 {monthLabel(year, month)}
               </h2>
             </div>

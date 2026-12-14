@@ -1,17 +1,17 @@
 /** Paleta 2026 — alineada con docs/pliego/06-diseno-ui.md */
-const PRESET_COLORS = [
-  "#2563EB",
-  "#06B6D4",
-  "#22C55E",
-  "#F97316",
-  "#EC4899",
-  "#EAB308",
-  "#64748B",
-  "#2563EB",
-  "#DC2626",
-  "#14B8A6",
-  "#A855F7",
-  "#F43F5E",
+const PRESET_COLORS: { hex: string; name: string }[] = [
+  { hex: "#2563EB", name: "Azul" },
+  { hex: "#06B6D4", name: "Cian" },
+  { hex: "#22C55E", name: "Verde" },
+  { hex: "#F97316", name: "Naranja" },
+  { hex: "#EC4899", name: "Rosa" },
+  { hex: "#EAB308", name: "Amarillo" },
+  { hex: "#64748B", name: "Gris" },
+  { hex: "#84CC16", name: "Lima" },
+  { hex: "#DC2626", name: "Rojo" },
+  { hex: "#14B8A6", name: "Turquesa" },
+  { hex: "#A855F7", name: "Violeta" },
+  { hex: "#F43F5E", name: "Frambuesa" },
 ];
 
 type ColorPickerProps = {
@@ -22,7 +22,7 @@ type ColorPickerProps = {
 export function ColorPicker({ value, onChange }: ColorPickerProps) {
   return (
     <div className="flex flex-wrap gap-2">
-      {PRESET_COLORS.map((color) => (
+      {PRESET_COLORS.map(({ hex: color, name }) => (
         <button
           key={color}
           type="button"
@@ -32,7 +32,8 @@ export function ColorPicker({ value, onChange }: ColorPickerProps) {
               : "border-white/20"
           }`}
           style={{ backgroundColor: color }}
-          aria-label={`Color ${color}`}
+          aria-label={`Color ${name}`}
+          title={name}
           aria-pressed={value === color}
           onClick={() => onChange(color)}
         />

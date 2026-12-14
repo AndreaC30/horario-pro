@@ -109,6 +109,18 @@ export function ShiftQuickForm({
     markDirty();
   };
 
+  const [hasLastShift, setHasLastShift] = useState(false);
+  useEffect(() => {
+    if (!showQuickActions) return;
+    let cancelled = false;
+    getLastShift()
+      .then((last) => !cancelled && setHasLastShift(Boolean(last)))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [showQuickActions]);
+
   const handleRepeatLast = async () => {
     setRepeatBusy(true);
     setRepeatHint(null);
@@ -173,7 +185,7 @@ export function ShiftQuickForm({
 
   return (
     <form className="space-y-4" onSubmit={handleSubmit}>
-      {showQuickActions ? (
+      {showQuickActions && hasLastShift ? (
         <div className="space-y-2">
           <Button
             type="button"

@@ -35,7 +35,8 @@ def get_current_user(
             detail="Token inválido o expirado",
         ) from None
 
-    if user is None:
+    # Un cambio de contraseña sube token_version e invalida los tokens anteriores.
+    if user is None or payload.get("ver", 0) != user.token_version:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Token inválido o expirado",

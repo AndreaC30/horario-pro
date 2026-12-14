@@ -26,8 +26,10 @@ export function ShiftFormPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const isEdit = Boolean(id);
-  const { clients, loading: clientsLoading, error: clientsError } = useClients();
+  const { clients: allClients, loading: clientsLoading, error: clientsError } = useClients(isEdit);
   const [initial, setInitial] = useState<Partial<ShiftInput> | undefined>(undefined);
+  // Al editar, el selector incluye el cliente actual aunque esté archivado.
+  const clients = allClients.filter((c) => !c.archived_at || c.id === initial?.client_id);
   const [loadingShift, setLoadingShift] = useState(isEdit);
   const [error, setError] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { formatMoney } from "../../utils/money";
+
 /**
  * Animated counter — counts up from 0 to the target value with easing.
  * Inspired by React Bits animated counter.
@@ -32,11 +34,13 @@ export function AnimatedCounter({ value, suffix = "", duration = 800 }: { value:
     requestAnimationFrame(tick);
   }, [value, duration]);
 
-  const formatted = suffix === "€"
-    ? `${display.toFixed(2)} ${suffix}`
-    : suffix
-      ? `${display.toFixed(1)} ${suffix}`
-      : String(Math.round(display));
+  // Mismo formato que el resto de la app (es-ES: coma decimal).
+  const formatted =
+    suffix === "€"
+      ? formatMoney(display)
+      : suffix
+        ? `${display.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${suffix}`
+        : String(Math.round(display));
 
   return <>{formatted}</>;
 }

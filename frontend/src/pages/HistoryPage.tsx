@@ -12,11 +12,12 @@ import { useShifts } from "../hooks/useShifts";
 import { TYPE_DISPLAY, TYPE_EYEBROW } from "../lib/typography";
 import { deleteShift, exportShiftsCsv } from "../services/shiftService";
 import type { Shift } from "../types/api";
+import { capitalizeFirst } from "../utils/text";
 import { HISTORY_PRESETS, lastMonthBounds, monthBounds } from "../utils/dateRanges";
 
 function monthLabel(year: number, month: number): string {
   const date = new Date(year, month - 1, 1);
-  return date.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+  return capitalizeFirst(date.toLocaleDateString("es-ES", { month: "long", year: "numeric" }));
 }
 
 function isCurrentOrFuture(year: number, month: number): boolean {
@@ -128,11 +129,7 @@ export function HistoryPage() {
     ? `${new Date(toDelete.start_time).toLocaleDateString("es-ES")} · ${toDelete.client.name}`
     : "";
 
-  const quickFilters = [
-    { id: "month", label: "Este mes" },
-    { id: "last_month", label: "Mes pasado" },
-    { id: "week", label: "Esta semana" },
-  ];
+  const quickFilters = HISTORY_PRESETS;
 
   return (
     <div className="space-y-8 pb-8">
@@ -140,7 +137,7 @@ export function HistoryPage() {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className={TYPE_EYEBROW}>Periodo</p>
-            <h2 className={`${TYPE_DISPLAY} mt-0.5 capitalize`}>{monthLabel(year, month)}</h2>
+            <h2 className={`${TYPE_DISPLAY} mt-0.5`}>{monthLabel(year, month)}</h2>
           </div>
           <div className="flex items-center gap-0.5">
             <button
@@ -221,29 +218,6 @@ export function HistoryPage() {
             ))}
           </select>
         ) : null}
-
-        <div
-          className="grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-soft)] p-1"
-          role="tablist"
-          aria-label="Filtro de fechas"
-        >
-          {HISTORY_PRESETS.filter((p) => p.id !== "last_month").map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              role="tab"
-              aria-selected={presetId === preset.id}
-              className={`min-h-11 rounded-lg px-2 text-sm font-medium transition ${
-                presetId === preset.id
-                  ? "bg-surface text-text-primary shadow-card"
-                  : "text-text-muted hover:text-text-primary"
-              }`}
-              onClick={() => setPresetId(preset.id)}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
 
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="secondary" loading={exporting} onClick={() => void handleExport()}>

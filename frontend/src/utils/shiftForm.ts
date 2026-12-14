@@ -56,10 +56,9 @@ export function previewShift(
 
   const rate = client?.hourly_rate ? Number(client.hourly_rate) : null;
   let pay: number | null = null;
-  if (drivingExtra > 0) {
-    pay = drivingExtra;
-  } else if (rate !== null && !Number.isNaN(rate)) {
-    pay = Math.round(hours * rate * 100) / 100;
+  const hasRate = rate !== null && !Number.isNaN(rate);
+  if (hasRate || drivingExtra > 0) {
+    pay = Math.round(((hasRate ? hours * rate : 0) + drivingExtra) * 100) / 100;
   }
 
   return { hours, pay };

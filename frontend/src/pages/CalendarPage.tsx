@@ -8,13 +8,13 @@ import { ErrorBanner } from "../components/ui/ErrorBanner";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { useShifts } from "../hooks/useShifts";
 import { TYPE_BODY, TYPE_DISPLAY, TYPE_EYEBROW } from "../lib/typography";
+import { capitalizeFirst } from "../utils/text";
 import type { Shift } from "../types/api";
 
 function monthLabel(year: number, month: number): string {
-  return new Date(year, month - 1, 1).toLocaleDateString("es-ES", {
-    month: "long",
-    year: "numeric",
-  });
+  return capitalizeFirst(
+    new Date(year, month - 1, 1).toLocaleDateString("es-ES", { month: "long", year: "numeric" }),
+  );
 }
 
 function daysInMonth(year: number, month: number): number {
@@ -114,7 +114,7 @@ export function CalendarPage() {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className={TYPE_EYEBROW}>Vista</p>
-            <h2 className={`${TYPE_DISPLAY} mt-0.5 capitalize`}>{monthLabel(year, month)}</h2>
+            <h2 className={`${TYPE_DISPLAY} mt-0.5`}>{monthLabel(year, month)}</h2>
           </div>
           <div className="flex items-center gap-0.5">
             <button

@@ -142,7 +142,8 @@ def get_summary(
                 select(Shift)
                 .options(joinedload(Shift.client))
                 .where(Shift.user_id == user_id)
-                .order_by(Shift.start_time.desc()),
+                .order_by(Shift.start_time.desc())
+                .limit(recent_limit),
             )
             .unique()
             .all(),
